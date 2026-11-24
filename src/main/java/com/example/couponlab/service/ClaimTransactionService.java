@@ -38,4 +38,20 @@ public class ClaimTransactionService {
                 request.getUserId()
         );
     }
+
+    @Transactional
+    public ClaimRecord createClaimRecord(
+            Long activityId,
+            ClaimRequest request) {
+        claimMapper.insert(
+                activityId,
+                request.getUserId(),
+                request.getRequestKey()
+        );
+
+        return claimMapper.findByActivityAndUser(
+                activityId,
+                request.getUserId()
+        );
+    }
 }
