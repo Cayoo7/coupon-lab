@@ -9,14 +9,20 @@ import com.example.couponlab.dto.ActivityCreateRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import com.example.couponlab.entity.ClaimRecord;
+import com.example.couponlab.entity.ClaimTask;
+import com.example.couponlab.service.AsyncClaimService;
 
 @RestController
 @RequestMapping("/api/activities")
 public class ActivityController {
     private final ActivityService activityService;
+    private final AsyncClaimService asyncClaimService;
 
-    public ActivityController(ActivityService activityService) {
+    public ActivityController(
+            ActivityService activityService,
+            AsyncClaimService asyncClaimService) {
         this.activityService = activityService;
+        this.asyncClaimService = asyncClaimService;
     }
 
     @GetMapping("/{id}")
@@ -58,5 +64,19 @@ public class ActivityController {
         }
 
         return ResponseEntity.ok(record);
+    }
+
+    @PostMapping("/{id}/claims/async")
+    public ResponseEntity<?> submitAsyncClaim(
+            @PathVariable Long id,
+            @Valid @RequestBody ClaimRequest request) {
+        ClaimTask task = asyncClaimService.submit(id, request);
+
+        return ResponseEntity.accepted().body(
+                java.util.Map.of(
+                        "taskId", task.getId(),
+                        "status", task.getStatus()
+                )
+        );
     }
 }
