@@ -1,0 +1,11 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796824437685,110,HTTP Request,202,,Thread Group 1-4,text,true,,205,269,5,5,http://localhost:8080/api/activities/17/claims/async,109,0,1
+1796824437584,211,HTTP Request,202,,Thread Group 1-3,text,true,,205,269,5,5,http://localhost:8080/api/activities/17/claims/async,210,0,0
+1796824437484,311,HTTP Request,202,,Thread Group 1-2,text,true,,205,269,5,5,http://localhost:8080/api/activities/17/claims/async,310,0,1
+1796824437383,412,HTTP Request,202,,Thread Group 1-1,text,true,,205,269,5,5,http://localhost:8080/api/activities/17/claims/async,411,0,2
+1796824437784,13,HTTP Request,202,,Thread Group 1-5,text,true,,205,269,1,1,http://localhost:8080/api/activities/17/claims/async,13,0,1
+1796824437883,17,HTTP Request,202,,Thread Group 1-6,text,true,,205,269,1,1,http://localhost:8080/api/activities/17/claims/async,17,0,1
+1796824437984,12,HTTP Request,202,,Thread Group 1-7,text,true,,205,269,1,1,http://localhost:8080/api/activities/17/claims/async,12,0,1
+1796824438085,15,HTTP Request,202,,Thread Group 1-8,text,true,,205,269,1,1,http://localhost:8080/api/activities/17/claims/async,15,0,1
+1796824438184,13,HTTP Request,202,,Thread Group 1-9,text,true,,205,269,1,1,http://localhost:8080/api/activities/17/claims/async,13,0,1
+1796824438284,15,HTTP Request,202,,Thread Group 1-10,text,true,,205,270,1,1,http://localhost:8080/api/activities/17/claims/async,15,0,1
