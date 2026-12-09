@@ -6,17 +6,23 @@ import org.springframework.stereotype.Component;
 import com.example.couponlab.dto.ClaimRequest;
 import com.example.couponlab.entity.ClaimTask;
 import com.example.couponlab.mapper.ClaimTaskMapper;
+import org.springframework.beans.factory.annotation.Value;
 
 @Component
 public class RabbitConsumer {
     private final ClaimTaskMapper claimTaskMapper;
     private final ActivityService activityService;
+    private final boolean retryTestEnabled;
 
     public RabbitConsumer(
             ClaimTaskMapper claimTaskMapper,
-            ActivityService activityService) {
+            ActivityService activityService,
+            @Value("${app.claim.retry-test.enabled:false}")
+            boolean retryTestEnabled
+    ) {
         this.claimTaskMapper = claimTaskMapper;
         this.activityService = activityService;
+        this.retryTestEnabled = retryTestEnabled;
     }
 
     @RabbitListener(queues = RabbitConfig.CLAIM_QUEUE)
@@ -55,7 +61,10 @@ public class RabbitConsumer {
     }
      */
 
-    @RabbitListener(queues = RabbitConfig.ASYNC_CLAIM_QUEUE)
+    @RabbitListener(
+            queues = RabbitConfig.ASYNC_CLAIM_QUEUE,
+            containerFactory = "asyncClaimListenerContainerFactory"
+    )
     public void processClaimTask(String taskIdText) {
         Long taskId = Long.valueOf(taskIdText);
         ClaimTask task = claimTaskMapper.findById(taskId);
@@ -74,6 +83,10 @@ public class RabbitConsumer {
             ClaimRequest request = new ClaimRequest();
             request.setUserId(task.getUserId());
             request.setRequestKey(task.getRequestKey());
+
+            if (retryTestEnabled && task.getRequestKey().startsWith("retry-test-")) {
+                throw new RuntimeException("模拟系统异常：用于验证重试和 DLQ");
+            }
 
             activityService.claim(task.getActivityId(), request);
             claimTaskMapper.markSuccess(taskId);
